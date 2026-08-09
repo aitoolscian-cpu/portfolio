@@ -21,8 +21,8 @@ export default function App() {
       <main id="main">
         <Hero />
         <Suspense fallback={<Fallback />}>
-          <Projects />
           <Experience />
+          <Projects />
           <HowIWork />
           <Footer />
         </Suspense>

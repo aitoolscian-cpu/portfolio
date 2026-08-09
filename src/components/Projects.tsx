@@ -55,8 +55,10 @@ export function Projects() {
 
         {exps.length > 0 && (
           <div className="mt-20">
-            <p className="kicker mb-6 border-t border-line pt-8">More experiments</p>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <p className="kicker mb-6 border-t border-line pt-8">
+              {exps.length > 1 ? 'More experiments' : 'Also built'}
+            </p>
+            <div className={`grid gap-5 ${exps.length > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'}`}>
               {exps.map((p) => (
                 <CompactCard key={p.id} p={p} matched={expMatched.has(p.id)} />
               ))}

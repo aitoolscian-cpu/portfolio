@@ -3,8 +3,8 @@ import { ContactIcons } from './Contact';
 
 /** `mobile` links survive down to 375px; the rest appear from md up. */
 const SECTIONS = [
-  { href: '#work', label: 'Work', mobile: true },
   { href: '#experience', label: 'Experience', mobile: true },
+  { href: '#work', label: 'Work', mobile: true },
   { href: '#how', label: 'How I work', mobile: false },
   { href: '#contact', label: 'Contact', mobile: false },
 ];

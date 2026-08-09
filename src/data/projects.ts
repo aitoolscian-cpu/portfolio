@@ -37,6 +37,20 @@ const CONCEPT_NOTE = 'Independent concept demo. Fictional data. Not affiliated w
 
 export const projects: Project[] = [
   {
+    id: 'sf-forge',
+    name: 'SF Forge — AI Solution Design Platform',
+    what: 'Desktop app that turns discovery notes into Salesforce architecture, specs and deployable metadata.',
+    soWhat:
+      'A 15,000-line Python application with a local retrieval layer built over the Salesforce Metadata API, Apex and SOQL documentation — so the generated XML follows the actual spec instead of guessing at it. It connects to a live org, validates against it and deploys what it designs. This is my consulting job, automated end to end.',
+    stack: ['Python', 'Claude API', 'Local RAG', 'Salesforce Metadata API', 'customtkinter'],
+    categories: ['AI', 'Enterprise'],
+    href: null,
+    shot: '/shots/sf-forge.webp',
+    alt: 'SF Forge desktop application showing the Salesforce solution design workspace.',
+    featured: true,
+    boost: { delivery: 4, product: 4, builds: 3 },
+  },
+  {
     id: 'pulse',
     name: 'PULSE — Multi-Sensory Sports Broadcast',
     what: 'A live basketball game you can follow without looking at it.',
@@ -93,20 +107,6 @@ export const projects: Project[] = [
     alt: 'NBA Intelligence Platform command centre with season, roster and league file summary panels.',
     featured: false,
     boost: { builds: 2, delivery: 1 },
-  },
-  {
-    id: 'nba-manager',
-    name: 'NBA Manager',
-    what: 'An executive basketball simulation — run a season, win it or get fired.',
-    soWhat:
-      'Career saves, generated players and a full 82-game season loop. Built mostly for the problem of making a simulation feel fair to the person playing it.',
-    stack: ['React', 'TypeScript', 'Vite'],
-    categories: ['Games', 'Sports'],
-    href: null,
-    shot: '/shots/nba-manager.webp',
-    alt: 'NBA Manager title screen with career slots over a floodlit arena.',
-    featured: false,
-    boost: { builds: 2 },
   },
 ];
 
