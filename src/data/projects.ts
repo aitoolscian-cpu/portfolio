@@ -1,0 +1,114 @@
+/**
+ * Selected builds.
+ *
+ * To add a project: copy a block, fill it in, drop a 1280x800 WebP in
+ * /public/shots, and it appears. `featured: true` promotes it to the large
+ * tier — featured projects must have a working `href`.
+ */
+
+import type { LensId } from './lenses';
+
+export type Category = 'Sports' | 'AI' | 'Enterprise' | 'Games';
+
+export interface Project {
+  id: string;
+  name: string;
+  /** One line: what the thing is. */
+  what: string;
+  /** Two or three lines: what it demonstrates. Written for recruiters. */
+  soWhat: string;
+  stack: string[];
+  categories: Category[];
+  /** Live URL, or null for projects that aren't publicly deployed. */
+  href: string | null;
+  shot: string;
+  alt: string;
+  featured: boolean;
+  /** Non-affiliation note rendered under the card. */
+  note?: string;
+  /**
+   * Which lens this project answers best, 0–3. Categories alone are too blunt
+   * here — most of the work is "Sports", so the lens order is hand-set.
+   */
+  boost?: Partial<Record<LensId, number>>;
+}
+
+const CONCEPT_NOTE = 'Independent concept demo. Fictional data. Not affiliated with any company.';
+
+export const projects: Project[] = [
+  {
+    id: 'pulse',
+    name: 'PULSE — Multi-Sensory Sports Broadcast',
+    what: 'A live basketball game you can follow without looking at it.',
+    soWhat:
+      'One event stream, four parallel sensory channels: a tactile-style visual surface, phone haptics, sonification and spoken play-by-play. An accessibility-first fan experience taken all the way to something you can actually use in a browser, rather than a concept deck about one.',
+    stack: ['React', 'TypeScript', 'Web Audio', 'Vibration API', 'Canvas'],
+    categories: ['Sports', 'AI'],
+    href: 'https://pulse-broadcast.vercel.app',
+    shot: '/shots/pulse.webp',
+    alt: 'PULSE broadcast interface showing a dot-matrix court surface, score and an audio mixer.',
+    featured: true,
+    note: CONCEPT_NOTE,
+    boost: { builds: 3, product: 2 },
+  },
+  {
+    id: 'fan-intelligence',
+    name: 'Fan Intelligence Platform',
+    what: 'Turns fan data into commercial decisions for rights holders.',
+    soWhat:
+      'Segments a fan base, models sponsorship and partnership value, and projects revenue twelve months out under different strategies. This is the discipline I do for a living — CRM, data models, commercial stakeholders — pointed at sport.',
+    stack: ['React', 'TypeScript', 'Tailwind', 'Data viz'],
+    categories: ['Sports', 'Enterprise'],
+    href: 'https://fan-data.vercel.app',
+    shot: '/shots/fan-intelligence.webp',
+    alt: 'Fan Intelligence Platform landing screen with revenue simulation call to action and summary statistics.',
+    featured: true,
+    boost: { delivery: 3, product: 2 },
+  },
+  {
+    id: 'xr-decision-lab',
+    name: 'XR Decision Lab',
+    what: 'Scores how fast and how well athletes decide under match pressure.',
+    soWhat:
+      'Adaptive session difficulty, decision-quality scoring and a coach-facing analytics layer. The loop I run in enterprise delivery — instrument it, measure it, feed the findings back into the next phase — applied to athlete performance.',
+    stack: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'],
+    categories: ['Sports', 'AI'],
+    href: 'https://xr-decision-lab.vercel.app',
+    shot: '/shots/xr-decision-lab.webp',
+    alt: 'XR Decision Lab dashboard showing pressure window, decision quality and session confidence metrics.',
+    featured: true,
+    note: 'Concept demo. Simulated data.',
+    boost: { product: 3, builds: 2, delivery: 1 },
+  },
+  {
+    id: 'nba-intelligence',
+    name: 'NBA Intelligence Platform',
+    what: 'Front-office decision support across trades, draft, contracts and workload.',
+    soWhat:
+      'A full league file — thirty teams, roster imports, career totals, contracts, scouting and staff — with day-to-day operations built on top. The heaviest data model of anything here.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind'],
+    categories: ['Sports', 'AI'],
+    href: null,
+    shot: '/shots/nba-intelligence.webp',
+    alt: 'NBA Intelligence Platform command centre with season, roster and league file summary panels.',
+    featured: false,
+    boost: { builds: 2, delivery: 1 },
+  },
+  {
+    id: 'nba-manager',
+    name: 'NBA Manager',
+    what: 'An executive basketball simulation — run a season, win it or get fired.',
+    soWhat:
+      'Career saves, generated players and a full 82-game season loop. Built mostly for the problem of making a simulation feel fair to the person playing it.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    categories: ['Games', 'Sports'],
+    href: null,
+    shot: '/shots/nba-manager.webp',
+    alt: 'NBA Manager title screen with career slots over a floodlit arena.',
+    featured: false,
+    boost: { builds: 2 },
+  },
+];
+
+export const featured = projects.filter((p) => p.featured);
+export const experiments = projects.filter((p) => !p.featured);
