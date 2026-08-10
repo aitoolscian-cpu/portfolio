@@ -9,3 +9,5 @@ dist
 .agents
 .claude
 skills-lock.json
+.demos-tmp
+.frames

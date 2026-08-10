@@ -2,20 +2,7 @@ import { useEffect, useState } from 'react';
 import { getEmail } from '../data/profile';
 import type { Project } from '../data/projects';
 import { ArrowIcon } from './Icons';
-
-function Shot({ p, className = '' }: { p: Project; className?: string }) {
-  return (
-    <img
-      src={p.shot}
-      alt={p.alt}
-      width={1280}
-      height={800}
-      loading="lazy"
-      decoding="async"
-      className={`w-full border border-line bg-pitch object-cover ${className}`}
-    />
-  );
-}
+import { ProjectMedia } from './ProjectMedia';
 
 function Tags({ p }: { p: Project }) {
   return (
@@ -86,7 +73,7 @@ export function FeaturedCard({ p, flip }: { p: Project; flip: boolean }) {
   return (
     <article className="grid items-center gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10">
       <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <Shot p={p} />
+        <ProjectMedia p={p} />
       </div>
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
@@ -111,7 +98,7 @@ export function FeaturedCard({ p, flip }: { p: Project; flip: boolean }) {
 export function CompactCard({ p }: { p: Project }) {
   return (
     <article className="panel flex h-full flex-col p-4">
-      <Shot p={p} className="mb-4" />
+      <ProjectMedia p={p} className="mb-4" />
       <Cats p={p} />
       <h3 className="mt-2 text-lg font-bold uppercase leading-tight tracking-[-0.01em]">{p.name}</h3>
       <p className="mt-2 text-sm text-bone/80">{p.what}</p>

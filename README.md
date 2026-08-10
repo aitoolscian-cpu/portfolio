@@ -40,7 +40,13 @@ npx vercel deploy --prod --yes
 ```bash
 node scripts/shots.mjs   # capture live project screenshots -> WebP
 node scripts/og.mjs      # rebuild the 1200x630 social card
+node scripts/demos.mjs   # record the looping card previews (all)
+node scripts/demos.mjs pulse   # ...or just one
 ```
+
+`demos.mjs` drives each product with Playwright and encodes the session to MP4 +
+WebM, so the previews are real footage. Add a recipe there, then point the
+project's `demo` field at the two files. Needs `ffmpeg` on PATH.
 
 `scripts/shots.mjs` captures the URLs listed in `TARGETS`. Any PNG hand-placed in
 `.shots-tmp/` is optimised to WebP in the same run — that's how the local-only
