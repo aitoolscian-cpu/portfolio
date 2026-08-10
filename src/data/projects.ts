@@ -3,12 +3,13 @@
  *
  * To add a project: copy a block, fill it in, drop a 1280x800 WebP in
  * /public/shots, and it appears. `featured: true` promotes it to the large
- * tier — featured projects must have a working `href`.
+ * tier. A null `href` is fine at any tier — the card then offers a walkthrough
+ * by email instead of a live link.
  */
 
 import type { LensId } from './lenses';
 
-export type Category = 'Sports' | 'AI' | 'Enterprise' | 'Games';
+export type Category = 'Sports' | 'AI' | 'Enterprise';
 
 export interface Project {
   id: string;
@@ -19,7 +20,12 @@ export interface Project {
   soWhat: string;
   stack: string[];
   categories: Category[];
-  /** Live URL, or null for projects that aren't publicly deployed. */
+  /**
+   * Live URL, or null for projects that aren't publicly deployed. Before
+   * adding one, check the rendered page and JS bundle for client names — a
+   * few of these demos were built as application artifacts and must stay
+   * unlinked until they're scrubbed.
+   */
   href: string | null;
   shot: string;
   alt: string;
@@ -27,7 +33,7 @@ export interface Project {
   /** Non-affiliation note rendered under the card. */
   note?: string;
   /**
-   * Which lens this project answers best, 0–3. Categories alone are too blunt
+   * Which lens this project answers best, 0–4. Categories alone are too blunt
    * here — most of the work is "Sports", so the lens order is hand-set.
    */
   boost?: Partial<Record<LensId, number>>;

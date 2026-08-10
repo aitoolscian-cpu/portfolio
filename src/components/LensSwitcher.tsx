@@ -6,11 +6,11 @@ import { useLens } from '../lib/lens';
  * the page: project order, hero line, experience emphasis and the site accent.
  * It never hides anything, and the page reads fine if it's never touched.
  */
-export function LensSwitcher({ compact = false }: { compact?: boolean }) {
+export function LensSwitcher() {
   const { lens, toggle, setLens } = useLens();
 
   return (
-    <div className={compact ? '' : 'w-full'}>
+    <div className="w-full">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="kicker">Read this site as — nothing gets hidden</span>
         {lens && (
@@ -39,13 +39,10 @@ export function LensSwitcher({ compact = false }: { compact?: boolean }) {
               aria-pressed={active}
               style={active ? { backgroundColor: `rgb(${l.accent})` } : undefined}
               className={[
-                'group flex items-center gap-3 px-4 py-3 text-left transition-colors',
+                'flex items-center px-4 py-3 text-left transition-colors',
                 active ? 'text-ink' : 'bg-pitch text-bone hover:bg-surface',
               ].join(' ')}
             >
-              <span aria-hidden="true" className={`text-base leading-none ${active ? 'text-ink' : 'text-accent'}`}>
-                {l.glyph}
-              </span>
               <span className="font-mono text-[0.72rem] uppercase tracking-[0.13em]">{l.label}</span>
             </button>
           );

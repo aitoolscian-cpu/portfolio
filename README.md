@@ -20,8 +20,13 @@ All copy lives in typed data files. Nothing else needs touching.
 
 1. Add a block to `projects` in `src/data/projects.ts`.
 2. Drop a 1280×800 screenshot at `public/shots/<id>.webp`.
-3. `featured: true` promotes it to the large tier — featured projects must have a live `href`.
-4. `boost` sets which lens leads with it (0–3 per lens).
+3. `featured: true` promotes it to the large tier.
+4. `boost` sets which lens leads with it (0–4 per lens).
+
+`href: null` is fine at any tier — the card then offers a walkthrough by email
+instead of a live link. Before adding a real `href`, check the rendered page and
+its JS bundle for client names; a few of these demos were built as application
+artifacts and must stay unlinked until they're scrubbed.
 
 ## Redeploy
 

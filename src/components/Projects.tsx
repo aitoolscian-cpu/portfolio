@@ -17,25 +17,22 @@ function score(p: Project, lens: LensId, favours: readonly string[]) {
   return s;
 }
 
+/** Order is the only signal a lens sends here — nothing is flagged or hidden. */
 function useOrdered(list: Project[]) {
   const { lens } = useLens();
   return useMemo(() => {
     const active = lensById(lens);
-    if (!active || !lens) return { items: list, matched: new Set<string>() };
-    const scored = list.map((p, i) => ({ p, i, s: score(p, lens, active.favours) }));
-    scored.sort((a, b) => b.s - a.s || a.i - b.i);
-    const top = scored[0]?.s ?? 0;
-    return {
-      items: scored.map((x) => x.p),
-      // Only flag genuinely strong answers, not everything that scrapes a point.
-      matched: new Set(scored.filter((x) => x.s >= Math.max(20, top)).map((x) => x.p.id)),
-    };
+    if (!active || !lens) return list;
+    return list
+      .map((p, i) => ({ p, i, s: score(p, lens, active.favours) }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((x) => x.p);
   }, [list, lens]);
 }
 
 export function Projects() {
-  const { items: feat, matched: featMatched } = useOrdered(featured);
-  const { items: exps, matched: expMatched } = useOrdered(experiments);
+  const feat = useOrdered(featured);
+  const exps = useOrdered(experiments);
 
   return (
     <section id="work" aria-labelledby="work-title" className="border-b border-line py-20 sm:py-28">
@@ -49,7 +46,7 @@ export function Projects() {
 
         <div className="space-y-14">
           {feat.map((p, i) => (
-            <FeaturedCard key={p.id} p={p} matched={featMatched.has(p.id)} flip={i % 2 === 1} />
+            <FeaturedCard key={p.id} p={p} flip={i % 2 === 1} />
           ))}
         </div>
 
@@ -60,7 +57,7 @@ export function Projects() {
             </p>
             <div className={`grid gap-5 ${exps.length > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'}`}>
               {exps.map((p) => (
-                <CompactCard key={p.id} p={p} matched={expMatched.has(p.id)} />
+                <CompactCard key={p.id} p={p} />
               ))}
             </div>
           </div>

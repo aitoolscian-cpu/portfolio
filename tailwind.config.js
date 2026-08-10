@@ -10,9 +10,8 @@ export default {
         line: '#24312C',
         bone: '#E9EEEA',
         muted: '#9AACA3',
-        verde: '#1FA463',
-        celeste: '#5AA9E6',
-        fileteado: '#E8A33D',
+        // The lens accents are not classes — they live as RGB triplets in
+        // src/data/lenses.ts and reach the page through the --accent variable.
         accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {

@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ContactIcons } from './Contact';
 
-/** `mobile` links survive down to 375px; the rest appear from md up. */
+/**
+ * Every section link is reachable at every width — there is no menu to open,
+ * so anything hidden here is simply unreachable on a phone. Contact is not in
+ * this list because `ContactIcons` sits beside it at all widths.
+ */
 const SECTIONS = [
-  { href: '#experience', label: 'Experience', mobile: true },
-  { href: '#work', label: 'Work', mobile: true },
-  { href: '#how', label: 'How I work', mobile: false },
-  { href: '#contact', label: 'Contact', mobile: false },
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#how', label: 'How I work' },
 ];
 
 export function Nav() {
@@ -31,15 +34,13 @@ export function Nav() {
           C. O&rsquo;Donovan
         </a>
 
-        {/* Kept on phones too — a screener must be able to reach Experience
-            without scrolling the whole project section. */}
         <nav aria-label="Sections">
-          <ul className="flex items-center gap-3.5 sm:gap-6">
+          <ul className="flex items-center gap-3 sm:gap-6">
             {SECTIONS.map((s) => (
-              <li key={s.href} className={s.mobile ? '' : 'hidden md:block'}>
+              <li key={s.href}>
                 <a
                   href={s.href}
-                  className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-accent sm:text-[0.68rem] sm:tracking-[0.13em]"
+                  className="whitespace-nowrap font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted transition-colors hover:text-accent sm:tracking-[0.13em]"
                 >
                   {s.label}
                 </a>

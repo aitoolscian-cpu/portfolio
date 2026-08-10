@@ -33,10 +33,10 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.64rem] uppercase tracking-[0.11em] text-muted/70">
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.11em] text-muted">
             © {new Date().getFullYear()} {profile.name}
           </p>
-          <p className="font-mono text-[0.64rem] uppercase tracking-[0.11em] text-muted/70">
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.11em] text-muted">
             Built with React + Claude Code, deployed on Vercel
           </p>
         </div>

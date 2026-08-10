@@ -8,9 +8,8 @@
 @tailwind utilities;
 
 /*
-  Broadcast rail on studio black. Irish pitch green, Argentine celeste and
-  fileteado amber — one accent per lens. The accent is a CSS variable so the
-  whole page re-tints when a lens is chosen.
+  Dark ground, hairline rules, one accent at a time. The accent is a CSS
+  variable so the whole page re-tints when a lens is chosen.
 */
 
 @layer base {
@@ -30,11 +29,6 @@
 
   body {
     @apply bg-ink text-bone font-sans antialiased;
-    /* Damero: the Buenos Aires block grid, barely there. */
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
-    background-size: 96px 96px;
   }
 
   ::selection {

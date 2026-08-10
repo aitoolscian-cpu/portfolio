@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { getEmail } from '../data/profile';
 import type { Project } from '../data/projects';
 import { ArrowIcon } from './Icons';
 
@@ -27,7 +29,7 @@ function Tags({ p }: { p: Project }) {
   );
 }
 
-function Cats({ p, matched }: { p: Project; matched: boolean }) {
+function Cats({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {p.categories.map((c) => (
@@ -35,37 +37,46 @@ function Cats({ p, matched }: { p: Project; matched: boolean }) {
           {c}
         </span>
       ))}
-      {matched && (
-        <span className="border border-accent/60 px-1.5 py-px font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
-          Match
-        </span>
-      )}
     </div>
   );
 }
 
+const ACTION =
+  'inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-bone transition-colors hover:text-accent';
+
+/**
+ * Every card offers something to do. Projects with no public URL offer a
+ * walkthrough by email — the address is assembled after mount, same as
+ * `EmailLink`, so it never sits in the served HTML.
+ */
 function Link({ p }: { p: Project }) {
-  if (!p.href) {
+  const [email, setEmail] = useState<string | null>(null);
+  useEffect(() => setEmail(getEmail()), []);
+
+  if (p.href) {
     return (
-      <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.13em] text-muted/80">
-        Local build · not publicly deployed
-      </span>
+      <a href={p.href} target="_blank" rel="noreferrer noopener" className={ACTION}>
+        Open live <ArrowIcon />
+        <span className="sr-only">— {p.name} (opens in a new tab)</span>
+      </a>
     );
   }
+
+  const subject = encodeURIComponent(`Walkthrough — ${p.name}`);
   return (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-bone transition-colors hover:text-accent"
-    >
-      Open live <ArrowIcon />
-      <span className="sr-only">— {p.name} (opens in a new tab)</span>
-    </a>
+    <div className="flex flex-col gap-2">
+      <a href={email ? `mailto:${email}?subject=${subject}` : '#contact'} className={ACTION}>
+        Request a walkthrough <ArrowIcon />
+        <span className="sr-only">— {p.name}, by email</span>
+      </a>
+      <span className="font-mono text-[0.7rem] uppercase tracking-[0.13em] text-muted">
+        Not publicly deployed
+      </span>
+    </div>
   );
 }
 
-export function FeaturedCard({ p, matched, flip }: { p: Project; matched: boolean; flip: boolean }) {
+export function FeaturedCard({ p, flip }: { p: Project; flip: boolean }) {
   return (
     <article className="grid items-center gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10">
       <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
@@ -73,7 +84,7 @@ export function FeaturedCard({ p, matched, flip }: { p: Project; matched: boolea
       </div>
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <Cats p={p} matched={matched} />
+        <Cats p={p} />
         <h3 className="mt-3 text-[clamp(1.3rem,2.6vw,1.8rem)] font-bold uppercase leading-[1.05] tracking-[-0.01em]">
           {p.name}
         </h3>
@@ -85,17 +96,17 @@ export function FeaturedCard({ p, matched, flip }: { p: Project; matched: boolea
         <div className="mt-6">
           <Link p={p} />
         </div>
-        {p.note && <p className="mt-4 font-mono text-[0.62rem] leading-relaxed text-muted/70">{p.note}</p>}
+        {p.note && <p className="mt-4 font-mono text-[0.7rem] leading-relaxed text-muted">{p.note}</p>}
       </div>
     </article>
   );
 }
 
-export function CompactCard({ p, matched }: { p: Project; matched: boolean }) {
+export function CompactCard({ p }: { p: Project }) {
   return (
     <article className="panel flex h-full flex-col p-4">
       <Shot p={p} className="mb-4" />
-      <Cats p={p} matched={matched} />
+      <Cats p={p} />
       <h3 className="mt-2 text-lg font-bold uppercase leading-tight tracking-[-0.01em]">{p.name}</h3>
       <p className="mt-2 text-sm text-bone/80">{p.what}</p>
       <p className="mt-2 text-sm leading-relaxed text-muted">{p.soWhat}</p>
@@ -105,7 +116,7 @@ export function CompactCard({ p, matched }: { p: Project; matched: boolean }) {
       <div className="mt-auto pt-5">
         <Link p={p} />
       </div>
-      {p.note && <p className="mt-3 font-mono text-[0.62rem] leading-relaxed text-muted/70">{p.note}</p>}
+      {p.note && <p className="mt-3 font-mono text-[0.7rem] leading-relaxed text-muted">{p.note}</p>}
     </article>
   );
 }
