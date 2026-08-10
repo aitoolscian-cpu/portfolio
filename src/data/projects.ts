@@ -51,6 +51,20 @@ export const projects: Project[] = [
     boost: { delivery: 4, product: 4, builds: 3 },
   },
   {
+    id: 'cosaint',
+    name: 'Cosaint — Safeguarding Compliance for Irish Clubs',
+    what: 'Tracks Garda vetting, safeguarding certs and first aid for clubs and kids’ activity providers.',
+    soWhat:
+      'Chases renewals by magic-link email, builds the Child Safeguarding Statement required under the Children First Act 2015, and produces a one-tap compliance pack. It deliberately stores status and dates only — never vetting disclosures — with that rule enforced in the schema, the server and the UI, so a volunteer Children’s Officer carries the smallest possible GDPR footprint.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Postgres RLS', 'Playwright'],
+    categories: ['Enterprise'],
+    href: null,
+    shot: '/shots/cosaint.webp',
+    alt: 'Cosaint landing page: “The safeguarding admin, sorted — so your evenings aren’t.”',
+    featured: true,
+    boost: { delivery: 3, product: 3, builds: 2 },
+  },
+  {
     id: 'pulse',
     name: 'PULSE — Multi-Sensory Sports Broadcast',
     what: 'A live basketball game you can follow without looking at it.',
