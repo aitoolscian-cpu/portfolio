@@ -68,7 +68,7 @@ export const projects: Project[] = [
     categories: ['Enterprise'],
     href: null,
     shot: '/shots/cosaint.webp',
-    alt: 'Cosaint landing page: “The safeguarding admin, sorted — so your evenings aren’t.”',
+    alt: 'Cosaint dashboard preview: a club compliance bar reading 20 valid, 3 renewing soon, 1 expired, above a member list with vetting and safeguarding status chips.',
     featured: true,
     boost: { delivery: 3, product: 3, builds: 2 },
   },
