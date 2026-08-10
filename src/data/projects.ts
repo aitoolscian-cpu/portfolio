@@ -118,7 +118,6 @@ export const projects: Project[] = [
     categories: ['Sports', 'AI'],
     href: 'https://xr-decision-lab.vercel.app',
     shot: '/shots/xr-decision-lab.webp',
-    demo: { mp4: '/demos/xr-decision-lab.mp4', webm: '/demos/xr-decision-lab.webm' },
     alt: 'XR Decision Lab dashboard showing pressure window, decision quality and session confidence metrics.',
     featured: true,
     status: 'Work in progress',

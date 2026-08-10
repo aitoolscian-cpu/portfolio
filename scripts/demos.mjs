@@ -56,26 +56,6 @@ const RECIPES = {
     },
   },
 
-  'xr-decision-lab': {
-    url: 'https://xr-decision-lab.vercel.app/demo',
-    async run(page) {
-      await page.waitForTimeout(1800);
-      // The scenario picker is static — the simulation itself is the demo.
-      // "Start Simulation" is an anchor, not a button.
-      await page.getByRole('link', { name: /start simulation/i }).first().click();
-      await page.waitForLoadState('networkidle');
-      await page.waitForTimeout(1200);
-      // The simulation sits behind a scenario briefing card.
-      const enter = page.getByRole('button', { name: /enter simulation/i }).first();
-      if (await enter.count()) {
-        await enter.click();
-        await page.waitForTimeout(900);
-      }
-      const mark = Date.now();
-      await page.waitForTimeout(9600);
-      return mark;
-    },
-  },
 };
 
 const only = process.argv[2];
