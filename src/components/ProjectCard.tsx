@@ -37,6 +37,12 @@ function Cats({ p }: { p: Project }) {
           {c}
         </span>
       ))}
+      {/* Bordered so it reads as state, not as another category. */}
+      {p.status && (
+        <span className="border border-accent/60 px-1.5 py-px font-mono text-[0.62rem] uppercase tracking-[0.12em] text-accent">
+          {p.status}
+        </span>
+      )}
     </div>
   );
 }

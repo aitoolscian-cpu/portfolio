@@ -30,6 +30,8 @@ export interface Project {
   shot: string;
   alt: string;
   featured: boolean;
+  /** Build state, e.g. "Work in progress". Omit for finished work. */
+  status?: string;
   /** Non-affiliation note rendered under the card. */
   note?: string;
   /**
@@ -111,6 +113,7 @@ export const projects: Project[] = [
     shot: '/shots/xr-decision-lab.webp',
     alt: 'XR Decision Lab dashboard showing pressure window, decision quality and session confidence metrics.',
     featured: true,
+    status: 'Work in progress',
     note: 'Concept demo. Simulated data.',
     boost: { product: 3, builds: 2, delivery: 1 },
   },
