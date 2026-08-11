@@ -30,7 +30,7 @@ h1{font-family:Archivo;font-weight:800;font-size:112px;line-height:.9;letter-spa
 h1::before{content:"";position:absolute;left:0;top:.09em;width:7px;height:1.83em;background:#1FA463}
 p.lead{margin-top:34px;font-family:Archivo;font-weight:400;font-size:29px;line-height:1.42;color:rgba(233,238,234,.9);max-width:960px}
 .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #24312C;padding-top:24px}
-.meta{font-family:Mono;font-size:16px;letter-spacing:.13em;text-transform:uppercase;color:#9AACA3}
+.meta{font-family:Mono;font-size:15px;white-space:nowrap;letter-spacing:.13em;text-transform:uppercase;color:#9AACA3}
 .lenses{display:flex;gap:10px}
 .lens{font-family:Mono;font-size:15px;letter-spacing:.13em;text-transform:uppercase;
   padding:9px 15px;border:1px solid #24312C;color:#9AACA3;display:flex;align-items:center;gap:8px}
@@ -45,7 +45,7 @@ p.lead{margin-top:34px;font-family:Archivo;font-weight:400;font-size:29px;line-h
     <p class="lead">8+ years shipping enterprise platforms &mdash; and a shelf of self-built sports, AI and game projects to prove I don&rsquo;t just manage software.</p>
   </div>
   <div class="foot">
-    <div class="meta">Buenos Aires &middot; Irish &amp; Canadian &middot; Remote NA/EU</div>
+    <div class="meta">Irish &amp; Canadian &middot; Buenos Aires &amp; Vancouver &middot; Remote</div>
     <div class="lenses">
       <div class="lens d"><span class="g">&#9881;</span> Delivery</div>
       <div class="lens p"><span class="g">&#9670;</span> Product</div>

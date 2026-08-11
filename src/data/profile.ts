@@ -12,8 +12,8 @@ export const profile = {
   headline:
     "Product & delivery leader. 8+ years shipping enterprise platforms — and a shelf of self-built sports, AI and game projects to prove I don't just manage software.",
   locationLine: [
-    'Buenos Aires',
-    'Canadian & Irish citizen',
+    'Irish & Canadian citizen',
+    'Buenos Aires & Vancouver, BC',
     'EU + Canadian work rights',
     'Remote, NA/EU hours',
   ],
