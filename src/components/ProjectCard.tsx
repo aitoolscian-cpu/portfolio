@@ -81,7 +81,7 @@ export function FeaturedCard({ p, flip }: { p: Project; flip: boolean }) {
         <h3 className="mt-3 text-[clamp(1.3rem,2.6vw,1.8rem)] font-bold uppercase leading-[1.05] tracking-[-0.01em]">
           {p.name}
         </h3>
-        <p className="mt-3 text-base text-bone/85">{p.what}</p>
+        {p.what && <p className="mt-3 text-base text-bone/85">{p.what}</p>}
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.soWhat}</p>
         <div className="mt-5">
           <Tags p={p} />
@@ -101,7 +101,7 @@ export function CompactCard({ p }: { p: Project }) {
       <ProjectMedia p={p} className="mb-4" />
       <Cats p={p} />
       <h3 className="mt-2 text-lg font-bold uppercase leading-tight tracking-[-0.01em]">{p.name}</h3>
-      <p className="mt-2 text-sm text-bone/80">{p.what}</p>
+      {p.what && <p className="mt-2 text-sm text-bone/80">{p.what}</p>}
       <p className="mt-2 text-sm leading-relaxed text-muted">{p.soWhat}</p>
       <div className="mt-4">
         <Tags p={p} />

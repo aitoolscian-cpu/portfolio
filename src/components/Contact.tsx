@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getEmail, profile } from '../data/profile';
-import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
+import { LinkedInIcon, MailIcon } from './Icons';
 
 /**
  * Assembled after mount so the address never sits in the served HTML.
@@ -38,9 +38,6 @@ export function ContactIcons({ className = '' }: { className?: string }) {
       </a>
       <a href={profile.linkedin} target="_blank" rel="noreferrer noopener" className={cls} aria-label="LinkedIn profile">
         <LinkedInIcon />
-      </a>
-      <a href={profile.github} target="_blank" rel="noreferrer noopener" className={cls} aria-label="GitHub profile">
-        <GitHubIcon />
       </a>
     </div>
   );

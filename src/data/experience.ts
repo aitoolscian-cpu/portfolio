@@ -120,7 +120,7 @@ export const roles: Role[] = [
 
 export const howIWork = [
   {
-    title: 'I build instead of waiting for permission',
+    title: 'Builder mindset',
     body: 'When a problem needs explaining, I ship a working prototype rather than a deck. Everything in the projects section started as an argument I wanted to make concretely.',
   },
   {
